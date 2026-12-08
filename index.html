@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanoi Kuleleri Atölyesi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== METİNLER: başlık, teorem ve açıklamaları buradan değiştir ===== -->
+<main>
+<h1>Hanoi Kuleleri Atölyesi</h1>
+<p class="muted">Tüm diskleri A çubuğundan C çubuğuna taşı. Her hamlede yalnızca en üstteki disk oynar ve büyük disk küçüğün üstüne konamaz.</p>
+<div class="row" id="levels" aria-label="Disk sayısı"></div>
+<div id="board"></div>
+<div class="row stats"><span id="moves"></span><span class="muted" id="left"></span></div>
+<div id="msg" role="status"></div>
+<div class="row">
+<button id="reset">Baştan başla</button><button id="undo">Geri al</button><button id="hint">İpucu</button><button id="auto">Çözümü izle</button>
+</div>
+<p class="muted">Önce oynatmak istediğin diskin numarasını sonra koyacağın çubuğu (A, B, C) seç. Dokunarak da oynayabilirsin.</p>
+
+<h2>Örüntüyü sen bul</h2>
+<p>Her disk sayısını çözdükçe tablo dolar. En az hamle sayıları arasında nasıl bir ilişki var?</p>
+<table><thead><tr><th>Disk</th><th>En iyi sonucun</th><th>En az çözüm</th></tr></thead><tbody id="table"></tbody></table>
+
+<h2>Teorem</h2>
+<p class="theorem">n diskli Hanoi Kulesi en az 2ⁿ − 1 hamlede çözülür.</p>
+<details><summary>Fikir: Neden her yeni disk işi ikiye katlıyor?</summary>
+<p>En büyük diski C'ye götürmek için üstündeki n − 1 diskin hepsi B'de toplanmış olmalı. Yani önce küçük bir Hanoi problemi çözersin. Sonra büyük diski bir kez oynatırsın. Ardından aynı küçük problemi bir daha çözüp diskleri onun üstüne taşırsın.</p>
+<p><b>T(n) = 2·T(n − 1) + 1</b>, T(1) = 1</p></details>
+<details><summary>Meraklısına: Tümevarımla ispat</summary>
+<p><b>Yeterli:</b> n = 1 için 1 = 2¹ − 1 hamle yeter. k disk 2ᵏ − 1 hamlede taşınabiliyorsa, k + 1 disk (2ᵏ − 1) + 1 + (2ᵏ − 1) = 2ᵏ⁺¹ − 1 hamlede taşınır.</p>
+<p><b>Gerekli:</b> En büyük disk en az bir kez oynamak zorunda. İlk kez oynamadan önce diğer k disk tek bir çubukta toplanmalı, son kez oynadıktan sonra da onun üstüne gelmeli. İki iş de en az T(k) hamle ister. Demek ki T(k + 1) ≥ 2T(k) + 1. Daha kısa bir yol yoktur.</p></details>
+<details><summary>Kestirme yol: Hiç düşünmeden çözme kuralı</summary>
+<p>Tek sıra numaralı hamlelerde hep en küçük diski, aynı yöne bir çubuk kaydır. n tekse yön A → C → B, n çiftse A → B → C. Çift sıra numaralı hamlelerde en küçük diske dokunmadan yapılabilecek tek hamleyi yap.</p>
+<p>Ayrıca k numaralı disk (1 en küçük) toplam 2ⁿ⁻ᵏ kez oynar. Hepsini toplarsan yine 2ⁿ − 1 çıkar.</p></details>
+<details><summary>Şaşırtıcı bilgi: 64 disk</summary>
+<p>64 diskli Hanoi Kulesi için gereken hamle sayısı bir tahmin değil,matematiksel olarak kesin bir sayı: 2⁶⁴ − 1 (18,446,744,073,709,551,615 yani yaklaşık 18,4 kentilyon hamle).
+    Bu alt sınır ispatlandığı için, kurallara uyan hiçbir çözüm, ister insan eliyle ister dünyanın en hızlı bilgisayarıyla yapılsın bu adım sayısının altına inemez. Saniyede 1 milyar hamle yapılsa bile bunun çözümü yaklaşık 585 yıl sürerdi.  </p></details>
+</main>
+<script src="ayarlar.js"></script>
+<script src="oyun.js"></script>
+<script src="açıklama.js"></script>
+</body>
+</html>
